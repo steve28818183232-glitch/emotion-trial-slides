@@ -9,7 +9,8 @@ const size = ref(30); const dur = ref(300); const lbl = ref('準備'); const cnt
 let to: any[] = []
 function stop() { to.forEach(clearTimeout); to = []; dur.value = 300; size.value = 30; lbl.value = '準備'; cnt.value = '' }
 function start() {
-  stop(); let t = 600
+  stop(); let t = 0
+  for (const n of ['3', '2', '1']) { const tt = t; to.push(setTimeout(() => { lbl.value = n }, tt)); t += 1000 }
   for (let c = 0; c < props.n; c++) for (const p of PH) {
     const tt = t; to.push(setTimeout(() => { dur.value = p[1]; size.value = p[2]; lbl.value = p[0]; cnt.value = `第 ${c + 1} / ${props.n} 次` }, tt)); t += p[1]
   }

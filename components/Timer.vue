@@ -44,5 +44,5 @@ window.addEventListener('keydown', onKey)
 onUnmounted(() => { stop(); window.removeEventListener('keydown', onKey) })
 </script>
 <template>
-  <div ref="el" class="timer" :class="state" :data-at="at"><span class="lb">{{ label }}</span><span class="t">{{ fmt(left) }}</span></div>
+  <div ref="el" class="timer" :class="state" :data-at="at"><span v-if="label" class="lb">{{ label }}</span><span class="t">{{ fmt(left) }}</span></div>
 </template>
