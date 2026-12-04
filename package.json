@@ -1,0 +1,13 @@
+{
+  "name": "emotion-trial-slides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --bind 127.0.0.1 --open",
+    "build": "slidev build --base ./ --out dist"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.2.1",
+    "@slidev/theme-default": "0.25.0"
+  }
+}
