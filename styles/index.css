@@ -68,13 +68,15 @@
 .tip .em{font-size:3.2em;line-height:1.2;}
 .tip p{font-size:.85em;}
 /* 呼吸 */
-.breath{position:relative;width:440px;height:440px;flex:none;display:flex;align-items:center;justify-content:center;}
+.breath{position:relative;width:400px;height:400px;flex:none;display:flex;align-items:center;justify-content:center;}
 .breath .ring{position:absolute;inset:0;border-radius:50%;border:4px dashed #b9e4dd;}
 .breath .ball{width:30%;height:30%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7fe0d2,var(--cool));box-shadow:0 0 40px rgba(31,158,143,.45);transition-property:width,height;transition-timing-function:ease-in-out;}
 .breath .lbl{position:absolute;font-size:1.3em;font-weight:900;color:var(--ink);text-shadow:0 0 12px #fff,0 0 12px #fff;}
 .breath .cnt{position:absolute;bottom:-4px;font-size:.62em;color:var(--sub);font-weight:700;}
 .steps{list-style:none;margin:0;padding:0;}
-.steps li{display:flex;align-items:center;gap:16px;margin:.45em 0;font-weight:800;}
+.steps li{display:flex;align-items:center;gap:16px;margin:.3em 0;font-weight:800;}
+.why{display:flex;flex-direction:column;gap:6px;margin-top:.4em;}
+.why span{background:var(--cool-l);border-radius:10px;padding:5px 14px;font-size:.66em;font-weight:800;}
 .steps li b{flex:none;width:46px;height:46px;border-radius:50%;background:var(--cool);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8em;}
 /* 原料卡 */
 .ing{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
