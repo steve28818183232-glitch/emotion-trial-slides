@@ -57,7 +57,7 @@ for i, body in enumerate(re.findall(r'<section>\n(.*?)\n</section>', src, re.S),
         tag = re.sub(r'\bfragment\b ?', '', tag).replace(' "', '"').replace('class=""', '')
         return tag[:-1].rstrip() + ' v-click="1">'
     body = re.sub(r'<[a-z0-9]+\b[^>]*\bfragment\b[^>]*>', conv, body)
-    body = re.sub(r'<div class="timer" data-sec="(\d+)"><span class="t">.*?</span></div>', r'<Timer :sec="\1" :at="0" />', body)
+    body = re.sub(r'<div class="timer idle" data-sec="(\d+)"><span class="t">.*?</span></div>', r'<Timer :sec="\1" :at="1" />', body)
     body = '\n'.join(l.strip() for l in body.split('\n') if l.strip())
     out.append(('' if i == 1 else '---\n\n') + f'<div class="pg">\n{body}\n</div>\n\n<!--\n{notes}\n-->\n\n')
 (here / 'slides.md').write_text(''.join(out), encoding='utf-8')

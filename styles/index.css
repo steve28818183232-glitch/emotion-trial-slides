@@ -103,6 +103,8 @@
 .timer{display:inline-flex;flex-direction:column;align-items:center;background:var(--ink);color:#fff;border-radius:28px;padding:18px 60px;font-weight:900;}
 .timer .t{font-size:3.4em;font-variant-numeric:tabular-nums;letter-spacing:.04em;line-height:1.1;}
 .timer.paused{background:#7a8296;}
+.timer.idle{background:#9aa1b1;}
+.go{display:none;}
 .timer.done{background:var(--hot);animation:pulse 1s infinite;}
 @keyframes pulse{50%{transform:scale(1.05);}}
 .chips{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
