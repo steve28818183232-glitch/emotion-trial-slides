@@ -51,13 +51,13 @@ out = [head]
 for i, body in enumerate(re.findall(r'<section>\n(.*?)\n</section>', src, re.S), 1):
     notes = re.search(r'<aside class="notes">(.*?)</aside>', body, re.S).group(1).strip()
     body = re.sub(r'\s*<aside class="notes">.*?</aside>', '', body, flags=re.S)
+    body = re.sub(r'<div class="breath fragment" data-breath="3">.*?<div class="cnt"></div>\s*</div>', '<div v-click="1" style="flex:none"><Breath :at="1" /></div>', body, flags=re.S)
     def conv(m):
         tag = re.sub(r'\s*data-fragment-index="\d+"', '', m.group(0))
         tag = re.sub(r'\bfragment\b ?', '', tag).replace(' "', '"').replace('class=""', '')
         return tag[:-1].rstrip() + ' v-click="1">'
     body = re.sub(r'<[a-z0-9]+\b[^>]*\bfragment\b[^>]*>', conv, body)
     body = re.sub(r'<div class="timer" data-sec="(\d+)"><span class="t">.*?</span></div>', r'<Timer :sec="\1" :at="0" />', body)
-    body = re.sub(r'<div class="breath" data-breath="3">.*?<div class="cnt"></div>\s*</div>', '<Breath :at="0" />', body, flags=re.S)
     body = '\n'.join(l.strip() for l in body.split('\n') if l.strip())
     out.append(('' if i == 1 else '---\n\n') + f'<div class="pg">\n{body}\n</div>\n\n<!--\n{notes}\n-->\n\n')
 (here / 'slides.md').write_text(''.join(out), encoding='utf-8')
