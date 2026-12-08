@@ -275,12 +275,12 @@ layout: default
 <div class="map"><div class="st done"><span>✓</span>小安的煩惱</div><i></i><div class="st done"><span>✓</span>破解網路偏方</div><i></i><div class="st done"><span>✓</span>情緒實驗室</div><i></i><div class="st now"><span>4</span>研發急救卡</div><i></i><div class="st "><span>5</span>新品上架</div></div>
 <div class="tpage">
 <h2 style="margin:0">研發 1.0</h2>
-<Timer :sec="150" :at="1" /><span class="go" v-click="1"></span>
+<Timer :sec="120" :at="1" /><span class="go" v-click="1"></span>
 </div>
 </div>
 
 <!--
-說明完按一下，開始 2:30 倒數（T 暫停、R 重設）。學生在學習單急救卡：寫產品名稱、勾選 1～2 個成分並把步驟寫清楚（有空格就填次數或秒數）、勾選使用時機。
+說明完按一下，開始 2:00 倒數（T 暫停、R 重設）。學生在學習單急救卡：寫產品名稱、勾選 1～2 個成分並把步驟寫清楚（有空格就填次數或秒數）、勾選使用時機。
 -->
 
 ---
